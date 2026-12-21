@@ -1,0 +1,4 @@
+#fdelduca@127.0.0.1
+fdelduca@192.168.17.53
+fdelduca@192.168.17.55
+#usato per fare leggere i nodi da cui copiare il file, non per la simulazione, in cui usiamo la variabile di airflow

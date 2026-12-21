@@ -1,0 +1,23 @@
+# Chiavi e configurazioni locali
+*id_rsa*
+*.pem
+*.key
+.env
+**/.env
+sumo-distributed-engine/hosts_list
+
+# Python
+__pycache__/
+*.pyc
+venv/
+venv_thesis/
+
+# Log, cache e dati di simulazione
+*.log
+sumo-workflow/logs/
+sumo-workflow/simulation_folder/
+sumo-workflow/cache/
+sumo-distributed-engine/logs/
+fcd_data/
+data_repo/
+.vscode/

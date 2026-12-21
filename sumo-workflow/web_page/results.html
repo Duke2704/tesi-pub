@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <title>SimOps Control Room - Risultati</title>
+    <meta charset="utf-8" />
+    <style>
+        /* Typography e Sfondo base */
+        body {
+            font-family: 'Futura', Verdana, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        /* Header / Navbar */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #2C2CA0; /* Ripreso dal tuo tema originale */
+            font-weight: 600;
+        }
+
+        /* Bottone stile moderno (preso dal tuo CSS) */
+        .btn-back {
+            color: #FFF;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 10px 18px;
+            background-color: #28A745;
+            background-image: linear-gradient(-180deg, #34D058, #228C3B 90%);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+            border: 1.2px solid #2C2CA0;
+        }
+
+        .btn-back:hover {
+            background-image: linear-gradient(-180deg, #34D058, #28A745 40%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Contenitore Principale */
+        .container {
+            display: flex;
+            gap: 25px;
+            padding: 0 30px 30px 30px;
+            max-width: 1800px;
+            margin: 0 auto;
+            flex-direction: column;
+        }
+
+        /* Colonne Layout */
+        .vnc-column, .charts-column {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vnc-column {
+            flex: 1.2; /* Dà leggermente più spazio al VNC se gli schermi sono larghi */
+        }
+
+        .charts-column {
+            flex: 1;
+        }
+
+        /* Titoli delle sezioni */
+        h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #444;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Card dei grafici */
+        .chart-card {
+            background: #fafbfc;
+            border: 1px solid #eef0f3;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .chart-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .chart-card h3 {
+            font-size: 1rem;
+            color: #5F5FD3;
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 15px;
+        }
+
+        .chart-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block; /* Rimuove spazio bianco sotto l'immagine */
+            background: #fff;
+        }
+
+        /* Iframe VNC */
+        iframe {
+            width: 100%;
+            height: 750px; /* Leggermente aumentato per proporzioni migliori */
+            border: 1px solid #eef0f3;
+            border-radius: 8px;
+            background: #111; /* Sfondo scuro mentre carica il VNC */
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>SimOps Control Room - Risultati Simulazione</h1>
+    <a href="index.html" class="btn-back">⬅ Torna alla Mappa</a>
+</div>
+
+<div class="container">
+    <div class="vnc-column">
+        <h3>Visualizzazione Live / VNC Desktop</h3>
+        <iframe id="vnc-frame" src=""></iframe>
+    </div>
+
+    <div class="charts-column">
+        <h3>Analisi e Metriche</h3>
+        <div class="chart-card">
+            <h3>Andamento Temporale (Summary)</h3>
+            <img id="img-summary" src="images/placeholder.png" alt="Caricamento summary..." />
+        </div>
+        <div class="chart-card">
+            <h3>Emissioni di CO₂</h3>
+            <img id="img-emission" src="images/placeholder.png" alt="Caricamento emissioni..." />
+        </div>
+        <div class="chart-card">
+            <h3>Densità del Traffico</h3>
+            <img id="img-traffic" src="images/placeholder.png" alt="Caricamento traffico..." />
+        </div>
+    </div>
+</div>
+
+<script>
+    // Caricamento dinamico delle immagini dei grafici e dell'iframe VNC
+    const urlParams = new URLSearchParams(window.location.search);
+    const folder = urlParams.get('folder');
+    const host = window.location.hostname || 'fdelduca-master.mmwunibo.it';
+
+    if (folder) {
+        const base = `http://${host}:8081/simulation_folder/${folder}/charts/`;
+        document.getElementById('img-summary').src = base + 'summary.png';
+        document.getElementById('img-emission').src = base + 'emission.png';
+        document.getElementById('img-traffic').src = base + 'traffic_simulated.png';
+    } else {
+        alert('Nessuna cartella di simulazione specificata nell\'URL!');
+    }
+
+    // Configurazione dinamica noVNC con autoconnect, auto-reconnect e resize scale
+    document.getElementById('vnc-frame').src = `http://${host}:6080/vnc.html?autoconnect=true&reconnect=true&reconnect_delay=1000&resize=scale&shared=true`;
+</script>
+
+</body>
+</html>
